@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Detail Invoice – Says Invoice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/invoice-detail.css" />
+
+</head>
+<div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+<body>
+     <!-- NAVBAR -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <span class="app-brand-mark"></span>
+        <span class="app-brand-text">SAYS MANAGEMENT</span>
+      </div>
+
+      <nav class="app-nav">
+        <a href="./dashboard.html"
+           class="app-nav-link"
+           data-nav="dashboard">
+          Dashboard
+        </a>
+        <a href="./invoice-new.html"
+           class="app-nav-link"
+           data-nav="create">
+          Buat Invoice
+        </a>
+        <a href="./invoice-list.html"
+           class="app-nav-link"
+           data-nav="list">
+          Daftar Invoice
+        </a>
+        <a href="./expenses.html"
+           class="app-nav-link"
+           data-nav="expenses">
+          Kelola Expenses
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="page">
+    <h1>Detail Invoice</h1>
+
+    <section class="card">
+      <button
+        type="button"
+        class="btn-secondary"
+        onclick="window.location.href='./invoice-list.html';"
+      >
+        ← Kembali ke Daftar Invoice
+      </button>
+    </section>
+
+    <!-- Summary / Header -->
+    <section class="card">
+      <div class="detail-header">
+        <div class="detail-header-title" id="inv-number">INV-XXXX</div>
+        <div class="detail-meta" id="inv-meta">Divisi · Klien · Tanggal</div>
+        <div id="inv-status-pill"></div>
+      </div>
+
+      <div class="summary-row">
+        <span>Nama Klien</span>
+        <span id="inv-client-name">-</span>
+      </div>
+      <div class="summary-row">
+        <span>No HP</span>
+        <span id="inv-client-phone">-</span>
+      </div>
+      <div class="summary-row">
+        <span>Divisi</span>
+        <span id="inv-division">-</span>
+      </div>
+      <div class="summary-row">
+        <span>Tanggal</span>
+        <span id="inv-date">-</span>
+      </div>
+      <div class="summary-row">
+        <span>Sales Person</span>
+        <span id="inv-receiver">-</span>
+      </div>
+    </section>
+
+    <!-- Items -->
+    <section class="table-card">
+      <h2 class="section-title">Item Invoice</h2>
+      <div class="helper" id="items-loading">Memuat item...</div>
+      <div class="helper" id="items-empty" style="display:none;">Belum ada item.</div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th style="text-align:right;">Qty</th>
+            <th style="text-align:right;">Harga</th>
+            <th style="text-align:right;">Total</th>
+          </tr>
+        </thead>
+        <tbody id="items-tbody">
+          <!-- diisi via JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Total -->
+    <section class="card">
+        <h2 class="section-title">Ringkasan Pembayaran</h2>
+      
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="inv-subtotal">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Pajak</span>
+          <span id="inv-tax">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>DP</span>
+          <span id="inv-dp">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Sisa Pembayaran</span>
+          <span id="inv-remaining">Rp 0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Grand Total</span>
+          <span id="inv-total">Rp 0</span>
+        </div>
+      </section>
+      
+
+    <!-- Update Status Pembayaran -->
+<section class="card">
+    <h2 class="section-title">Status Pembayaran</h2>
+  
+    <div class="field">
+      <label for="status-select">Status Saat Ini</label>
+      <select id="status-select">
+        <option value="UNPAID">Unpaid</option>
+        <option value="DP">DP</option>
+        <option value="PAID">Full Payment / Lunas</option>
+      </select>
+      <div class="helper">Ubah status lalu klik "Simpan Status".</div>
+    </div>
+  
+    <!-- Kontrol DP: hanya muncul saat status = DP -->
+    <div id="dp-control" style="display:none; margin-top:8px;">
+      <div class="field">
+        <label for="dp-mode">Tipe DP</label>
+        <select id="dp-mode">
+          <option value="amount">Nominal (Rp)</option>
+          <option value="percent">Persen (%)</option>
+        </select>
+      </div>
+  
+      <div class="field">
+        <label for="dp-input">Nilai DP</label>
+        <input
+        type="text"
+        id="dp-input"
+        inputmode="decimal"
+        placeholder="Masukkan nilai DP"
+        />
+        <div class="helper" id="dp-helper"></div>
+      </div>
+    </div>
+  
+    <button type="button" class="btn-primary" id="btn-save-status">
+      Simpan Status
+    </button>
+  </section>
+  
+      <!-- === RIWAYAT PEMBAYARAN === -->
+      <section class="card">
+        <h2 class="section-title">Riwayat Pembayaran</h2>
+  
+        <div class="payment-summary">
+          <div class="payment-summary-box">
+            <span class="payment-summary-label">Sudah Dibayar</span>
+            <span class="payment-summary-value" id="pay-paid">Rp 0</span>
+          </div>
+          <div class="payment-summary-box">
+            <span class="payment-summary-label">Sisa Tagihan</span>
+            <span class="payment-summary-value" id="pay-remaining">Rp 0</span>
+          </div>
+        </div>
+  
+        <div class="payment-form-inline">
+          <div class="form-row">
+            <label for="pay-amount">Nominal Pembayaran</label>
+            <input
+              type="text"
+              id="pay-amount"
+              placeholder="contoh: 500.000"
+              inputmode="numeric"
+            />
+          </div>
+          <div class="form-row">
+            <label for="pay-method">Metode</label>
+            <input
+              type="text"
+              id="pay-method"
+              placeholder="Transfer BCA / Cash"
+            />
+          </div>
+          <div class="form-row">
+            <label for="pay-date">Tanggal</label>
+            <input type="date" id="pay-date" />
+          </div>
+          <div class="form-row">
+            <label for="pay-note">Catatan</label>
+            <input
+              type="text"
+              id="pay-note"
+              placeholder="Opsional (contoh: DP 50%)"
+            />
+          </div>
+          <div class="payment-form-actions">
+            <button type="button" class="btn-primary" id="btn-add-payment">
+              Tambah Pembayaran
+            </button>
+            <span class="helper" id="pay-form-status"></span>
+          </div>
+        </div>
+  
+        <div class="table-card-inner">
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th style="text-align:right;">Nominal</th>
+                <th>Metode</th>
+                <th>Catatan</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="payments-tbody"></tbody>
+          </table>
+          <div
+            class="helper"
+            id="payments-empty"
+            style="display:none; margin-top:6px;"
+          >
+            Belum ada pembayaran tercatat.
+          </div>
+        </div>
+      </section>
+  
+    <!-- Share -->
+    <section class="card">
+        <h2 class="section-title">Bagikan</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="btn-copy-link">
+            Copy Link Invoice
+          </button>
+          <button type="button" class="btn-secondary" id="btn-share-wa">
+            Share via WhatsApp
+          </button>
+          <button type="button" class="btn-secondary" id="btn-open-pdf-view">
+            Lihat / Download PDF
+          </button>
+          <button type="button" class="btn-danger" id="btn-delete-invoice">
+            Hapus Invoice
+          </button>
+        </div>
+        <div class="helper" id="share-status" style="margin-top:6px;"></div>
+      </section>       
+      
+        <!-- === MODAL KONFIRMASI HAPUS INVOICE === -->
+  <div id="delete-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <h3 class="modal-title">Hapus Invoice?</h3>
+      <p class="modal-text">
+        Invoice ini dan semua item di dalamnya akan dihapus permanen.<br/>
+        Tindakan ini tidak bisa dibatalkan.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="delete-cancel">
+          Batal
+        </button>
+        <button type="button" class="btn-danger" id="delete-confirm">
+          Hapus Invoice
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/toast.js"></script>
+  <script type="module" src="./js/invoiceDetail.js"></script>
+  <script src="./js/nav.js"></script>
+  <script type="module">
+    import { requireAuth, attachUserToNavbar, setupLogoutButton }
+      from "./js/auth.js";
+  
+    requireAuth();          // paksa login kalau belum
+    attachUserToNavbar();   // kalau mau nampil nama user di navbar
+    setupLogoutButton();    // aktifkan tombol logout kalau ada
+  </script>
+  
+</body>
+</html>

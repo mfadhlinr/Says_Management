@@ -1,0 +1,15 @@
+/* invoice-new.css – styling khusus form buat invoice */
+
+.items-container .item-row {
+    display: grid;
+    grid-template-columns: 2fr 0.8fr 1.2fr 1.2fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  
+  .items-container input {
+    font-size: 13px;
+  }
+  
+  /* kalau mau styling spesifik lain buat halaman ini, taruh di sini */
+  

@@ -1,0 +1,335 @@
+/* ===== GENERAL WRAPPER ===== */
+
+.print-page {
+    max-width: 900px;
+  }
+  
+  .print-top-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .invoice-paper {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 28px 40px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    position: relative;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro", sans-serif;
+  }
+  
+  /* ===== HEADER ===== */
+  
+  .sp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  
+  .sp-logo-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .sp-logo-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 20% 20%, #f97316, #ec4899, #6366f1);
+  }
+  
+  /* kalau pakai gambar logo: */
+  .sp-logo-img {
+    height: 54px;
+    width: auto;
+  }
+  
+  
+  .sp-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .sp-brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  
+  .sp-brand-tagline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #6b7280;
+  }
+  
+  .sp-invoice-meta {
+    text-align: right;
+  }
+  
+  .sp-invoice-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+  
+  .sp-meta-row {
+    font-size: 12px;
+    color: #4b5563;
+  }
+  
+  .sp-meta-row span:first-child {
+    margin-right: 6px;
+  }
+  
+  /* ===== INVOICE TO + STATUS ===== */
+  
+  .sp-top-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
+  }
+  
+  .sp-billto {
+    max-width: 260px;
+  }
+  
+  .sp-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .sp-billto-main {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .sp-billto-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #4b5563;
+  }
+  
+  .sp-status-box {
+    font-size: 12px;
+    color: #4b5563;
+    text-align: right;
+  }
+  
+  .sp-status-box span {
+    font-weight: 600;
+  }
+  
+  /* ===== TABLE ===== */
+  
+  .sp-table-wrapper {
+    margin-top: 18px;
+    margin-bottom: 24px;
+  }
+  
+  .sp-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  
+  .sp-items-table thead tr {
+    background: #111827;
+    color: #f9fafb;
+  }
+  
+  .sp-items-table th,
+  .sp-items-table td {
+    padding: 8px 8px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .sp-items-table th {
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+  
+  .sp-items-table .col-sl {
+    width: 8%;
+  }
+  
+  .sp-items-table .col-desc {
+    width: 44%;
+  }
+  
+  .sp-items-table .col-unit {
+    width: 16%;
+    text-align: right;
+  }
+  
+  .sp-items-table .col-qty {
+    width: 16%;
+    text-align: right;
+  }
+  
+  .sp-items-table .col-total {
+    width: 16%;
+    text-align: right;
+  }
+  
+  .sp-items-table td:nth-child(3),
+  .sp-items-table td:nth-child(4),
+  .sp-items-table td:nth-child(5) {
+    text-align: right;
+  }
+  
+  /* ===== BOTTOM ROW ===== */
+  
+  .sp-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 22px;
+  }
+  
+  .sp-left-box {
+    flex: 1 1 260px;
+    font-size: 12px;
+    color: #4b5563;
+  }
+  
+  .sp-block {
+    margin-bottom: 12px;
+  }
+  
+  .sp-block-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+  
+  .sp-block-line {
+    margin: 0;
+  }
+  
+  .sp-contact-block {
+    margin-top: 18px;
+  }
+  
+  .sp-right-box {
+    flex: 0 0 260px;
+    font-size: 13px;
+  }
+  
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+  }
+  
+  .sum-total {
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  
+  /* signature */
+  
+  .sp-signature-block {
+    margin-top: 28px;
+    text-align: right;
+    font-size: 11px;
+    color: #4b5563;
+  }
+  
+  .sp-sign-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+  
+  .sp-sign-line {
+    border-top: 1px solid #9ca3af;
+    margin-left: 40%;
+    margin-bottom: 8px;
+  }
+  
+  /* kalau pakai gambar tanda tangan, aktifkan ini: */
+  .sp-sign-image {
+    max-height: 40px;
+    margin-bottom: 2px;
+  }
+  
+  
+  .sp-sign-name {
+    font-family: "Zapfino", "Snell Roundhand", cursive;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  
+  .sp-sign-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #6b7280;
+  }
+  
+
+  
+  /* ===== THANK YOU & FOOTER ACCENT ===== */
+  
+  .sp-thanks {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+  }
+  
+  .sp-footer-accent {
+    position: absolute;
+    left: -40px;
+    right: -40px;
+    bottom: -40px;
+    height: 120px;
+    background: linear-gradient(
+        130deg,
+        rgba(236, 72, 153, 0.8),
+        transparent 45%
+      ),
+      linear-gradient(-130deg, rgba(59, 130, 246, 0.9), transparent 45%);
+    opacity: 0.9;
+    z-index: -1;
+  }
+  
+  /* ===== PRINT MODE ===== */
+  
+  @media print {
+    .print-top-bar {
+      display: none;
+    }
+  
+    body {
+      background: #ffffff;
+    }
+  
+    .page {
+      max-width: none;
+      padding: 0;
+    }
+  
+    .invoice-paper {
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+  

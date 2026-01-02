@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoice PDF – Says</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Global style -->
+    <link rel="stylesheet" href="./css/base.css" />
+    <!-- Khusus tampilan invoice untuk PDF -->
+    <link rel="stylesheet" href="./css/invoice-print.css" />
+  </head>
+  <body>
+    <div class="page print-page">
+      <div class="print-top-bar">
+        <button type="button" class="btn-secondary" onclick="window.close()">
+          Kembali
+        </button>
+        <button type="button" class="btn-primary" id="btn-download-pdf">
+          Download PDF
+        </button>
+      </div>
+
+      <!-- Kertas invoice (bagian ini yang jadi PDF) -->
+           <!-- Kertas invoice (bagian ini yang jadi PDF) -->
+           <div class="invoice-paper" id="invoice-paper">
+            <!-- HEADER -->
+            <header class="sp-header">
+              <div class="sp-logo-block">
+                <!-- kalau punya logo, ganti div ini dengan <img src="..." class="sp-logo-img" /> -->
+                <img src="./assets/SP/4.png" alt="Says Production Logo" class="sp-logo-img" />
+                <div class="sp-brand-text">
+                  <div class="sp-brand-name">SAYS PRODUCTION</div>
+                  <div class="sp-brand-tagline">
+                    DIGITAL PRINTING · MERCHANDISE · APPAREL
+                  </div>
+                </div>
+              </div>
+    
+              <div class="sp-invoice-meta">
+                <div class="sp-invoice-title">INVOICE</div>
+                <div class="sp-meta-row">
+                  <span>Invoice Number:</span>
+                  <span id="inv-number">INV-XXXX</span>
+                </div>
+                <div class="sp-meta-row">
+                  <span>Invoice Date:</span>
+                  <span id="inv-date">dd/mm/yyyy</span>
+                </div>
+                <div class="sp-meta-row">
+                  <span>Division:</span>
+                  <span id="inv-division-label">Says Production</span>
+                </div>
+              </div>
+            </header>
+    
+            <!-- INVOICE TO + STATUS -->
+            <section class="sp-top-info">
+              <div class="sp-billto">
+                <div class="sp-section-title">INVOICE TO:</div>
+                <p id="inv-client-name" class="sp-billto-main">Customer Name</p>
+                <p id="inv-client-phone" class="sp-billto-sub">Customer Phone</p>
+                <!-- kalau nanti ada address di DB, bisa ditambah di sini -->
+              </div>
+    
+              <div class="sp-status-box">
+                <p>
+                  Status:
+                  <span id="inv-status-text">UNPAID</span>
+                </p>
+                <p>
+                  Sales Person:
+                  <span id="inv-receiver-name"></span>
+                </p>
+                <p>
+                  Jatuh Tempo:
+                  <span id="inv-due-date">-</span>
+                </p>
+              </div>
+              
+            </section>
+    
+            <!-- TABEL ITEM -->
+            <section class="sp-table-wrapper">
+              <table class="sp-items-table">
+                <thead>
+                  <tr>
+                    <th class="col-sl">SL:</th>
+                    <th class="col-desc">ITEM DESCRIPTION</th>
+                    <th class="col-unit">UNIT PRICE</th>
+                    <th class="col-qty">QUANTITY</th>
+                    <th class="col-total">TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-items-body">
+                  <!-- Diisi oleh JS -->
+                </tbody>
+              </table>
+            </section>
+    
+            <!-- BAGIAN BAWAH: BANK + SUMMARY -->
+            <section class="sp-bottom-row">
+              <div class="sp-left-box">
+                <div class="sp-block">
+                  <div class="sp-block-title">BANK INFORMATION</div>
+                  <p class="sp-block-line">
+                    Bank Name &nbsp;: <span id="bank-name">Bank Central Asia</span>
+                  </p>
+                  <p class="sp-block-line">
+                    Account No. : <span id="bank-account">0380 677 059</span>
+                  </p>
+                  <p class="sp-block-line">
+                    Muhamad Fadhli Nurdiansy<span id="bank-account"></span>
+                  </p>
+                </div>
+    
+                <div class="sp-block" id="inv-notes-wrapper" style="display:none;">
+                  <div class="sp-block-title">TERMS AND CONDITION</div>
+                  <p id="inv-notes">
+                    Terima kasih atas kepercayaan Anda.
+                  </p>
+                </div>
+    
+                <div class="sp-block sp-contact-block">
+                  <p class="sp-block-line">
+                    ☎ Phone: <span id="contact-phone">0858-6338-0091</span>
+                  </p>
+                  <p class="sp-block-line">
+                    ☺ Social: <span id="contact-social">@saysprod</span>
+                  </p>
+                </div>
+              </div>
+    
+              <div class="sp-right-box">
+                <div class="sum-row">
+                  <span>Sub Total</span>
+                  <span id="inv-subtotal">Rp 0</span>
+                </div>
+                <div class="sum-row" id="tax-row" style="display:none;">
+                  <span>Tax</span>
+                  <span id="inv-tax">Rp 0</span>
+                </div>
+                <div class="sum-row sum-total">
+                  <span>Grand Total</span>
+                  <span id="inv-total">Rp 0</span>
+                </div>
+                <div class="sum-row" id="dp-row" style="display:none;">
+                  <span>DP</span>
+                  <span id="inv-dp">Rp 0</span>
+                </div>
+                <div class="sum-row" id="remaining-row" style="display:none;">
+                  <span>Balance Due</span>
+                  <span id="inv-remaining">Rp 0</span>
+                </div>
+    
+                <div class="sp-signature-block">
+                    <div class="sp-sign-label">Authorized Signature</div>
+                    <div class="sp-sign-line"></div>
+                  
+                    <!--
+                      Kalau nanti mau pakai gambar tanda tangan sungguhan,
+                      kamu bisa ganti <div> ini dengan <img src="..." class="sp-sign-image" />
+                    -->
+                    <img src="./assets/signature.png" class="sp-sign-image" />
+                    <div class="sp-sign-title">Sales Person – <span id="inv-footer-name">Nama Sales</span></div>
+                    
+                  </div>
+                  
+            </section>
+    
+            <!-- THANK YOU + FOOTER ACCENT -->
+            <section class="sp-thanks">
+              <p>Thank you for business!</p>
+            </section>
+    
+            <div class="sp-footer-accent"></div>
+          </div>
+    
+
+    <!-- Lib untuk snapshot & PDF -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+    <!-- Script untuk ambil data & generate PDF -->
+    <script type="module" src="./js/invoicePrint.js"></script>
+    <script type="module">
+        import { requireAuth, attachUserToNavbar, setupLogoutButton }
+          from "./js/auth.js";
+      
+        requireAuth();          // paksa login kalau belum
+        attachUserToNavbar();   // kalau mau nampil nama user di navbar
+        setupLogoutButton();    // aktifkan tombol logout kalau ada
+      </script>      
+  </body>
+</html>

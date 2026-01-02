@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Expenses – Says Invoice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/expenses.css" />
+  </head>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <body>
+     <!-- NAVBAR -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <span class="app-brand-mark"></span>
+        <span class="app-brand-text">SAYS MANAGEMENT</span>
+      </div>
+
+      <nav class="app-nav">
+        <a href="./dashboard.html"
+           class="app-nav-link"
+           data-nav="dashboard">
+          Dashboard
+        </a>
+        <a href="./invoice-new.html"
+           class="app-nav-link"
+           data-nav="create">
+          Buat Invoice
+        </a>
+        <a href="./invoice-list.html"
+           class="app-nav-link"
+           data-nav="list">
+          Daftar Invoice
+        </a>
+        <a href="./expenses.html"
+           class="app-nav-link"
+           data-nav="expenses">
+          Kelola Expenses
+        </a>
+      </nav>
+    </div>
+  </header>
+    <div class="page">
+      <h1>Expenses</h1>
+
+      <!-- Form Expense -->
+      <section class="card">
+        <h2 class="section-title">Tambah / Edit Expense</h2>
+
+        <span class="badge">Expenses per divisi (SP / TECH)</span>
+
+        <form id="expense-form" autocomplete="off">
+          <input type="hidden" id="expense_id" />
+
+          <div class="field">
+            <label for="exp_division">Divisi</label>
+            <select id="exp_division" required>
+              <option value="SP">Says Production (SP)</option>
+              <option value="TECH">Says Tech (TECH)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="exp_name">Nama Pengeluaran</label>
+            <input
+              type="text"
+              id="exp_name"
+              placeholder="Contoh: Sewa Studio, Bayar Talent"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="exp_cost">Nominal (Rp)</label>
+            <input
+              type="text"
+              id="exp_cost"
+              inputmode="decimal"
+              placeholder="Contoh: 500.000"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="exp_date">Tanggal</label>
+            <input type="date" id="exp_date" required />
+          </div>
+
+          <div class="field field-inline">
+            <label>
+              <input type="checkbox" id="exp_is_debt" />
+              Expenses Debt (masih hutang / belum dibayar)
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btn-exp-submit">
+            Simpan Expense
+          </button>
+          <button
+            type="button"
+            class="btn-secondary"
+            id="btn-exp-cancel"
+            style="display: none; margin-top: 6px;"
+          >
+            Batal Edit
+          </button>
+
+          <div class="helper" id="exp-form-status" style="margin-top: 6px;"></div>
+        </form>
+      </section>
+
+      <!-- List Expense -->
+      <section class="table-card">
+        <h2 class="section-title">Daftar Expenses</h2>
+
+        <div class="filter-row">
+          <select id="exp-filter-division">
+            <option value="ALL">Semua Divisi</option>
+            <option value="SP">Says Production</option>
+            <option value="TECH">Says Tech</option>
+          </select>
+        </div>
+
+        <div class="helper" id="exp-loading">Memuat data...</div>
+        <div class="helper" id="exp-error" style="color: #b91c1c;"></div>
+        <div class="helper" id="exp-empty" style="display: none;">
+          Belum ada expenses.
+        </div>
+
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama</th>
+              <th>Divisi</th>
+              <th style="text-align: right;">Nominal</th>
+              <th>Debt</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="exp-table-body">
+            <!-- Diisi JS -->
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="dash-actions">
+          <button
+            type="button"
+            class="btn-secondary"
+            onclick="window.location.href='./dashboard.html';"
+          >
+            Kembali ke Dashboard
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./js/toast.js"></script>
+    <script type="module" src="./js/expenses.js"></script>
+    <script src="./js/nav.js"></script>
+    <script type="module">
+        import { requireAuth, attachUserToNavbar, setupLogoutButton }
+          from "./js/auth.js";
+      
+        requireAuth();          // paksa login kalau belum
+        attachUserToNavbar();   // kalau mau nampil nama user di navbar
+        setupLogoutButton();    // aktifkan tombol logout kalau ada
+      </script>
+      
+  </body>
+</html>

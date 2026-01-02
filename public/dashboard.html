@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Keuangan – Says Invoice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <span class="app-brand-mark"></span>
+        <span class="app-brand-text">SAYS MANAGEMENT</span>
+      </div>
+
+      <nav class="app-nav">
+        <a href="./dashboard.html"
+           class="app-nav-link"
+           data-nav="dashboard">
+          Dashboard
+        </a>
+        <a href="./invoice-new.html"
+           class="app-nav-link"
+           data-nav="create">
+          Buat Invoice
+        </a>
+        <a href="./invoice-list.html"
+           class="app-nav-link"
+           data-nav="list">
+          Daftar Invoice
+        </a>
+        <a href="./expenses.html"
+           class="app-nav-link"
+           data-nav="expenses">
+          Kelola Expenses
+        </a>
+      </nav>
+      
+      <div class="app-user">
+        <span id="nav-user-name" class="app-user-name"></span>
+        <span id="nav-user-name" class="nav-user-pill"></span>
+        <button
+          type="button"
+          class="btn-secondary"
+          id="btn-logout"
+          style="margin-left:8px; padding-inline:10px; font-size:12px;"
+        >
+          Logout
+        </button>
+      </div>      
+    </div>
+  </header>
+    </div>
+  </header>
+
+  <div class="page">
+    <h1>Dashboard Keuangan Says</h1>
+
+    <!-- Filter divisi -->
+    <section class="card">
+      <h2 class="section-title">Filter</h2>
+      <div class="filter-row">
+        <select id="dash-division">
+          <option value="ALL">Semua Divisi</option>
+          <option value="SP">Says Production</option>
+          <option value="TECH">Says Tech</option>
+        </select>
+      </div>
+      <div class="helper" id="dash-summary-info"></div>
+    </section>
+
+    <!-- Ringkasan Pemasukan -->
+    <section class="card">
+      <h2 class="section-title">Ringkasan Pemasukan</h2>
+      <div class="dash-cards">
+        <div class="dash-card">
+          <div class="dash-label">Total Invoice (Omzet)</div>
+          <div class="dash-value" id="dash-total-invoice">Rp 0</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-label">Kas Diterima</div>
+          <div class="dash-value" id="dash-total-dp">Rp 0</div>
+          <div class="helper tiny-helper">
+            Uang yang sudah masuk (status PAID + DP).
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-label">Sisa Tagihan</div>
+          <div class="dash-value" id="dash-total-remaining">Rp 0</div>
+          <div class="helper tiny-helper">
+            Piutang yang belum dibayar klien.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengeluaran & Profit -->
+    <section class="card">
+      <h2 class="section-title">Pengeluaran & Profit</h2>
+
+      <div class="profit-grid">
+        <div class="profit-box profit-expense">
+          <p class="profit-label">Pengeluaran Dibayar</p>
+          <p class="profit-value" id="dash-total-expenses">Rp 0</p>
+          <p class="profit-caption">Biaya yang sudah dibayar (cash out).</p>
+        </div>
+
+        <div class="profit-box profit-debt">
+          <p class="profit-label">Hutang Pengeluaran</p>
+          <p class="profit-value" id="dash-expense-debt">Rp 0</p>
+          <p class="profit-caption">Biaya yang masih hutang.</p>
+        </div>
+
+        <div class="profit-box profit-main" id="profit-box">
+          <p class="profit-label">Net Profit (Cash)</p>
+          <p class="profit-value" id="dash-profit">Rp 0</p>
+          <p class="profit-caption">
+            Kas Diterima - Pengeluaran Dibayar.
+          </p>
+        </div>
+      </div>
+
+      <div class="helper profit-helper">
+        Perkiraan Profit (Akruan):
+        <strong id="dash-profit-accrual">Rp 0</strong>
+        · Omzet - (Pengeluaran Dibayar + Hutang Pengeluaran).
+      </div>
+    </section>
+
+    <!-- Grafik Bulanan -->
+    <section class="card">
+      <h2 class="section-title">Grafik Bulanan</h2>
+      <div class="helper">
+        Menampilkan total Invoice (omzet), Pengeluaran, dan Profit (akruan) per bulan
+        untuk divisi yang dipilih.
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="financeChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Status invoice -->
+    <section class="card">
+      <h2 class="section-title">Status Invoice</h2>
+      <div class="dash-status-row">
+        <div class="dash-status-box">
+          <div class="dash-status-label">Unpaid</div>
+          <div class="dash-status-value" id="dash-count-unpaid">0</div>
+        </div>
+        <div class="dash-status-box">
+          <div class="dash-status-label">DP</div>
+          <div class="dash-status-value" id="dash-count-dp">0</div>
+        </div>
+        <div class="dash-status-box">
+          <div class="dash-status-label">Paid</div>
+          <div class="dash-status-value" id="dash-count-paid">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- List ringkas invoice terbaru -->
+    <section class="table-card">
+      <h2 class="section-title">Invoice Terbaru</h2>
+      <div class="helper" id="dash-loading">Memuat data...</div>
+      <div class="helper" id="dash-error" style="color:#b91c1c;"></div>
+      <div class="helper" id="dash-empty" style="display:none;">Belum ada invoice.</div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>No Invoice</th>
+            <th>Klien</th>
+            <th style="text-align:right;">Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="dash-latest-body">
+          <!-- diisi JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Quick actions -->
+    <section class="card">
+      <div class="dash-actions">
+        <button
+          type="button"
+          class="btn-primary"
+          onclick="window.location.href='./invoice-new.html';"
+        >
+          Buat Invoice Baru
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="window.location.href='./invoice-list.html';"
+        >
+          Lihat Daftar Invoice
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="window.location.href='./expenses.html';"
+        >
+          Kelola Expenses
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Chart.js (untuk grafik) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Script dashboard -->
+  <script type="module" src="./js/dashboard.js"></script>
+  <script src="./js/nav.js"></script>
+  <script type="module">
+    import { requireAuth, attachUserToNavbar, setupLogoutButton }
+      from "./js/auth.js";
+  
+    requireAuth();          // paksa login kalau belum
+    attachUserToNavbar();   // kalau mau nampil nama user di navbar
+    setupLogoutButton();    // aktifkan tombol logout kalau ada
+  </script>
+  
+</body>
+</html>

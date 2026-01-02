@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Says Invoice – Buat Invoice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/invoice-new.css" />
+
+</head>
+<div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+<body>
+   <!-- NAVBAR -->
+   <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <span class="app-brand-mark"></span>
+        <span class="app-brand-text">SAYS MANAGEMENT</span>
+      </div>
+
+      <nav class="app-nav">
+        <a href="./dashboard.html"
+           class="app-nav-link"
+           data-nav="dashboard">
+          Dashboard
+        </a>
+        <a href="./invoice-new.html"
+           class="app-nav-link"
+           data-nav="create">
+          Buat Invoice
+        </a>
+        <a href="./invoice-list.html"
+           class="app-nav-link"
+           data-nav="list">
+          Daftar Invoice
+        </a>
+        <a href="./expenses.html"
+           class="app-nav-link"
+           data-nav="expenses">
+          Kelola Expenses
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="page">
+    <h1>Says Invoice – Buat Invoice</h1>
+
+    <form id="invoice-form" autocomplete="off">
+      <!-- Info Klien -->
+      <section class="card">
+        <h2 class="section-title">Info Klien</h2>
+
+        <div class="field">
+          <label for="division">Divisi</label>
+          <select id="division" name="division">
+            <option value="SP">Says Production</option>
+            <option value="TECH">Says Tech</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="client_name">Nama Klien</label>
+          <input type="text" id="client_name" name="client_name" />
+        </div>
+
+        <div class="field">
+          <label for="client_phone">No HP Klien</label>
+          <input type="tel" id="client_phone" name="client_phone" />
+        </div>
+
+        <div class="field">
+          <label for="invoice_date">Tanggal Invoice</label>
+          <input type="date" id="invoice_date" name="invoice_date" />
+        </div>
+      </section>
+
+      <!-- Item -->
+      <section class="card">
+        <div class="badge">Item Invoice</div>
+        <h2 class="section-title">Item Invoice</h2>
+
+        <button type="button" class="btn-secondary" id="add-item-btn">+ Tambah Item</button>
+
+        <div id="items-container" class="items-container" style="margin-top: 10px;"></div>
+
+        <template id="item-row-template">
+          <div class="item-row">
+            <input type="text" class="item-name" placeholder="Nama item" />
+            <input
+              type="number"
+              min="1"
+              value="1"
+              class="item-qty"
+              placeholder="Qty"
+            />
+            <input
+              type="text"
+              class="item-price"
+              inputmode="decimal"
+              placeholder="Harga/pcs"
+            />
+            <input
+              type="text"
+              class="item-total"
+              readonly
+              placeholder="Total"
+            />
+          </div>
+        </template>        
+      </section>
+
+      <!-- Pembayaran -->
+      <section class="card">
+        <h2 class="section-title">Pembayaran</h2>
+
+        <div class="field">
+          <label for="payment_status">Status Pembayaran</label>
+          <select id="payment_status" name="payment_status">
+            <option value="UNPAID">Unpaid</option>
+            <option value="DP">DP</option>
+            <option value="PAID">Full Payment / Lunas</option>
+          </select>
+        </div>        
+
+        <div class="field">
+          <label for="receiver_name">Sales Person</label>
+          <input
+            type="text"
+            id="receiver_name"
+            name="receiver_name"
+            placeholder="Nama sales yang handle"
+          />
+        </div>
+      </section>
+
+      <!-- DP control: hanya dipakai kalau status = DP -->
+      <div id="dp-control-create" style="display:none; margin-top:8px;">
+        <div class="field">
+          <label for="dp-mode-create">Tipe DP</label>
+          <select id="dp-mode-create">
+            <option value="amount">Nominal (Rp)</option>
+            <option value="percent">Persen (%)</option>
+          </select>
+        </div>
+    
+        <div class="field">
+          <label for="dp-input-create">Nilai DP</label>
+          <input
+          type="text"
+          id="dp-input-create"
+          inputmode="decimal"
+          placeholder="Masukkan DP (sesuai tipe)"
+          />
+          <div class="helper" id="dp-helper-create"></div>
+        </div>
+      </div>
+
+      <!-- Ringkasan -->
+      <section class="card">
+        <h2 class="section-title">Ringkasan</h2>
+      
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary_subtotal">Rp 0</span>
+        </div>
+      
+        <div class="summary-row">
+          <label>
+            <input type="checkbox" id="use_tax" />
+            Gunakan Pajak
+          </label>
+        </div>
+      
+        <div class="summary-row">
+          <span>Pajak (%)</span>
+          <input
+            type="number"
+            id="tax_percent"
+            value="0"
+            min="0"
+            style="width:70px;"
+          />
+        </div>
+      
+        <div class="summary-row">
+          <span>Pajak (Rp)</span>
+          <span id="summary_tax">Rp 0</span>
+        </div>
+      
+        <div class="summary-row">
+          <span>DP (Rp)</span>
+          <span id="summary_dp">Rp 0</span>
+        </div>
+      
+        <div class="summary-row">
+          <span>Sisa Pembayaran</span>
+          <span id="summary_remaining">Rp 0</span>
+        </div>
+      
+        <div class="summary-row total">
+          <span>Grand Total</span>
+          <span id="summary_total">Rp 0</span>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary">Simpan Invoice</button>
+      <div class="helper" id="status-text" style="margin-top:6px;"></div>
+    </form>
+  </div>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/invoiceForm.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/toast.js"></script>
+  <script type="module">
+    import { requireAuth, attachUserToNavbar, setupLogoutButton }
+      from "./js/auth.js";
+  
+    requireAuth();          // paksa login kalau belum
+    attachUserToNavbar();   // kalau mau nampil nama user di navbar
+    setupLogoutButton();    // aktifkan tombol logout kalau ada
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daftar Invoice – Says Invoice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/invoice-list.css" />
+
+</head>
+<body>
+     <!-- NAVBAR -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <span class="app-brand-mark"></span>
+        <span class="app-brand-text">SAYS MANAGEMENT</span>
+      </div>
+
+      <nav class="app-nav">
+        <a href="./dashboard.html"
+           class="app-nav-link"
+           data-nav="dashboard">
+          Dashboard
+        </a>
+        <a href="./invoice-new.html"
+           class="app-nav-link"
+           data-nav="create">
+          Buat Invoice
+        </a>
+        <a href="./invoice-list.html"
+           class="app-nav-link"
+           data-nav="list">
+          Daftar Invoice
+        </a>
+        <a href="./expenses.html"
+           class="app-nav-link"
+           data-nav="expenses">
+          Kelola Expenses
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="page">
+    <h1>Daftar Invoice</h1>
+
+    <section class="card">
+      <div class="filter-row">
+        <select id="filter-division">
+          <option value="ALL">Semua Divisi</option>
+          <option value="SP">Says Production</option>
+          <option value="TECH">Says Tech</option>
+        </select>
+
+        <select id="filter-status">
+            <option value="ALL">Semua Status</option>
+            <option value="UNPAID">Unpaid</option>
+            <option value="DP">DP</option>
+            <option value="PAID">Full Payment / Lunas</option>
+          </select>
+          
+
+        <input
+          type="search"
+          id="filter-search"
+          placeholder="Cari nama klien / nomor invoice..."
+        />
+      </div>
+
+      <div class="helper">
+        Total: <span id="invoice-count">0</span> invoice
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="helper" id="loading-state">Memuat data...</div>
+      <div class="helper" id="error-state" style="color:#b91c1c;"></div>
+      <div class="helper" id="empty-state" style="display:none;">Belum ada invoice.</div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>No Invoice</th>
+            <th>Divisi</th>
+            <th>Klien</th>
+            <th style="text-align:right;">Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="invoice-table-body">
+          <!-- diisi via JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <button
+        type="button"
+        class="btn-primary"
+        onclick="window.location.href='./invoice-new.html';"
+      >
+        + Buat Invoice Baru
+      </button>
+    </section>
+  </div>
+
+  <script type="module" src="./js/invoiceList.js"></script>
+  <script src="./js/nav.js"></script>
+  <script type="module">
+    import { requireAuth, attachUserToNavbar, setupLogoutButton }
+      from "./js/auth.js";
+  
+    requireAuth();          // paksa login kalau belum
+    attachUserToNavbar();   // kalau mau nampil nama user di navbar
+    setupLogoutButton();    // aktifkan tombol logout kalau ada
+  </script>
+  
+</body>
+</html>

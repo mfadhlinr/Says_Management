@@ -1,0 +1,148 @@
+/* dashboard.css – khusus dashboard keuangan */
+
+.dash-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .dash-card {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f9fafb;
+  }
+  
+  .dash-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+  
+  .dash-value {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  .dash-status-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .dash-status-box {
+    flex: 1 1 80px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f9fafb;
+    text-align: center;
+  }
+  
+  .dash-status-label {
+    font-size: 11px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+  
+  .dash-status-value {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  @media (min-width: 768px) {
+    .dash-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  .dash-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  /* Biar dua tombol full-width di mobile */
+  .dash-actions .btn-primary,
+  .dash-actions .btn-secondary {
+    width: 100%;
+  }
+  
+  @media (min-width: 768px) {
+    .dash-actions {
+      flex-direction: row;
+    }
+    .dash-actions .btn-primary,
+    .dash-actions .btn-secondary {
+      width: auto;
+      flex: 1;
+    }
+  }
+  
+  /* ===== Pengeluaran & Profit ===== */
+
+.profit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  
+  .profit-box {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f9fafb;
+  }
+  
+  .profit-label {
+    margin: 0 0 4px;
+    font-size: 12px;
+    color: #6b7280;
+  }
+  
+  .profit-value {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  /* warna per tipe */
+  .profit-expense {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+  
+  .profit-debt {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  
+  .profit-main {
+    background: #ecfdf5;
+    color: #166534;
+  }
+  
+  .profit-helper {
+    margin-top: 8px;
+  }
+  
+  /* di layar lebar, susun 3 kolom */
+  @media (min-width: 768px) {
+    .profit-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  /* ===== Grafik Bulanan ===== */
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin-top: 10px;
+  }
+  
+  @media (min-width: 768px) {
+    .chart-wrapper {
+      height: 320px;
+    }
+  }
+  

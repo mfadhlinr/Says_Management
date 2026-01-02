@@ -1,0 +1,56 @@
+/* expenses.css – khusus halaman expenses */
+
+.field-inline {
+    margin-top: 4px;
+  }
+  
+  .field-inline label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  
+  .exp-actions {
+    display: flex;
+    gap: 4px;
+  }
+  
+  .exp-actions button {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .exp-btn-edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  
+  .exp-btn-delete {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  
+  .dash-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .dash-actions .btn-secondary {
+    width: 100%;
+  }
+  
+  @media (min-width: 768px) {
+    .dash-actions {
+      flex-direction: row;
+    }
+    .dash-actions .btn-secondary {
+      width: auto;
+      flex: 1;
+    }
+  }
+  
